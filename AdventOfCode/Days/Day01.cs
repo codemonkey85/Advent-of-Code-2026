@@ -32,7 +32,26 @@ public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
     public static string SolvePart2(string input)
     {
         var lines = ReadLines(input);
-        return string.Empty;
+        var numbers = GetNumbersFromLines(lines);
+
+        numbers.Sort();
+
+        var distinctNumbers = numbers.Distinct();
+        var answer = 0;
+
+        var numbersAndCounts = new Dictionary<int, int>();
+
+        foreach (var number in distinctNumbers)
+        {
+            var count = numbers.Count(n => n == number);
+            numbersAndCounts[number] = count;
+        }
+
+        var ourNumbers = numbersAndCounts.OrderBy(kvp => kvp.Value).Take(3).Select(kvp => kvp.Key);
+
+        answer = ourNumbers.Aggregate(1, (total, next) => total * next);
+
+        return answer.ToString();
     }
 
     private static string[] ReadLines(string input) =>

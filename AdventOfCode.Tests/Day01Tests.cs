@@ -30,6 +30,6 @@ public sealed class Day01Tests
             """;
 
         Assert.Equal("186276", Day01.SolvePart1(sample));
-        Assert.Equal("", Day01.SolvePart2(sample));
+        Assert.Equal("193050", Day01.SolvePart2(sample));
     }
 }
