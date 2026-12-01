@@ -1,6 +1,6 @@
 namespace AdventOfCode.Days;
 
-[AocExpected("43117448", "")]
+[AocExpected("43117448", "9623400")]
 public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
 {
     // https://adventofcode.com/2026/day/1
