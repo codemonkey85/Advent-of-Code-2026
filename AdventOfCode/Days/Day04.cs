@@ -1,5 +1,6 @@
 namespace AdventOfCode.Days;
 
+[AocExpected("", "")]
 public sealed class Day04() : TextDay(SolvePart1, SolvePart2)
 {
     // Smoke-test logic for the scaffold. Replace it when the puzzle is released.
