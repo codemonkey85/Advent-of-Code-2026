@@ -1,14 +1,20 @@
 namespace AdventOfCode.Days;
 
-[AocExpected("real line 1", "real line 2")]
+[AocExpected("", "")]
 public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
 {
-    // Smoke-test logic for the scaffold. Replace it when the puzzle is released.
-    public static string SolvePart1(string input) =>
-        ReadLines(input).First();
+    // https://adventofcode.com/2026/day/1
+    public static string SolvePart1(string input)
+    {
+        var lines = ReadLines(input);
+        return string.Empty;
+    }
 
-    public static string SolvePart2(string input) =>
-        ReadLines(input).Last();
+    public static string SolvePart2(string input)
+    {
+        var lines = ReadLines(input);
+        return string.Empty;
+    }
 
     private static string[] ReadLines(string input) =>
         input.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
