@@ -1,4 +1,5 @@
 const string usage = "Usage: dotnet run --project AdventOfCode -- [--plain] [all | DAY [DAY ...]]";
+const string inputSetup = "Put your personal input in AdventOfCode/Inputs/XX.txt and rebuild.";
 
 if (args is ["--help"] or ["-h"])
 {
@@ -65,11 +66,46 @@ if (available.Count == 0)
     return 1;
 }
 
-var selected = all
-    ? available.ToArray()
-    : requested.Count == 0
-        ? [available.Last()]
+var inputDirectory = Path.Combine(AppContext.BaseDirectory, "Inputs");
+string InputPath(uint day) => Path.Combine(inputDirectory, day.ToString("00", CultureInfo.InvariantCulture) + ".txt");
+
+KeyValuePair<uint, Type>[] selected;
+if (!all && requested.Count == 0)
+{
+    var latest = available.Last();
+    var runnable = available.Reverse().FirstOrDefault(entry => File.Exists(InputPath(entry.Key)));
+    if (runnable.Value is null)
+    {
+        Console.Error.WriteLine($"No puzzle inputs found in '{inputDirectory}'.");
+        Console.Error.WriteLine(inputSetup);
+        return 1;
+    }
+
+    if (runnable.Key != latest.Key)
+    {
+        Console.WriteLine($"Day {latest.Key:00} has no input. Running day {runnable.Key:00} instead.");
+    }
+
+    selected = [runnable];
+}
+else
+{
+    selected = all
+        ? [.. available]
         : [.. available.Where(entry => requested.Contains(entry.Key))];
+
+    var missing = selected.Where(entry => !File.Exists(InputPath(entry.Key))).ToArray();
+    if (missing.Length > 0)
+    {
+        foreach (var (number, _) in missing)
+        {
+            Console.Error.WriteLine($"Day {number:00} is missing its input at '{InputPath(number)}'.");
+        }
+
+        Console.Error.WriteLine(inputSetup);
+        return 1;
+    }
+}
 
 try
 {
@@ -95,7 +131,7 @@ try
 catch (Exception exception) when (exception.GetBaseException() is FileNotFoundException or DirectoryNotFoundException)
 {
     Console.Error.WriteLine($"Unable to run the puzzle: {exception.GetBaseException().Message}");
-    Console.Error.WriteLine("Put your personal input in AdventOfCode/Inputs/XX.txt and rebuild.");
+    Console.Error.WriteLine(inputSetup);
     return 1;
 }
 
