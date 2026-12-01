@@ -4,6 +4,8 @@
 
 Based on [AoCTemplate](https://github.com/eduherminio/AdventOfCode.Template) by [eduherminio](https://github.com/eduherminio).
 
+Puzzles: https://adventofcode.com/2026
+
 The repository has scaffolds for Days 1–12. Puzzle solutions are written without AI assistance. See [AGENTS.md](AGENTS.md) for the repository policy.
 
 ## Run puzzles
