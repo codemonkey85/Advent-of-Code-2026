@@ -6,51 +6,17 @@ public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
     // https://adventofcode.com/2026/day/1
     public static string SolvePart1(string input)
     {
-        var lines = ReadLines(input);
-        var numbers = GetNumbersFromLines(lines);
-
-        numbers.Sort();
-
-        var distinctNumbers = numbers.Distinct();
-        var answer = 0;
-
-        var numbersAndCounts = new Dictionary<int, int>();
-
-        foreach (var number in distinctNumbers)
-        {
-            var count = numbers.Count(n => n == number);
-            numbersAndCounts[number] = count;
-        }
-
+        var numbersAndCounts = GetNumbersAndCounts(input);
         var ourNumbers = numbersAndCounts.OrderByDescending(kvp => kvp.Value).Take(3).Select(kvp => kvp.Key);
-
-        answer = ourNumbers.Aggregate(1, (total, next) => total * next);
-
+        var answer = MultiplyNumbers(ourNumbers);
         return answer.ToString();
     }
 
     public static string SolvePart2(string input)
     {
-        var lines = ReadLines(input);
-        var numbers = GetNumbersFromLines(lines);
-
-        numbers.Sort();
-
-        var distinctNumbers = numbers.Distinct();
-        var answer = 0;
-
-        var numbersAndCounts = new Dictionary<int, int>();
-
-        foreach (var number in distinctNumbers)
-        {
-            var count = numbers.Count(n => n == number);
-            numbersAndCounts[number] = count;
-        }
-
+        var numbersAndCounts = GetNumbersAndCounts(input);
         var ourNumbers = numbersAndCounts.OrderBy(kvp => kvp.Value).Take(3).Select(kvp => kvp.Key);
-
-        answer = ourNumbers.Aggregate(1, (total, next) => total * next);
-
+        var answer = MultiplyNumbers(ourNumbers);
         return answer.ToString();
     }
 
@@ -66,8 +32,31 @@ public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
             {
                 continue;
             }
+
             numbers.Add(number);
         }
-        return numbers;
+
+        return [.. numbers.Order()];
     }
+
+    private static Dictionary<int, int> GetNumbersAndCounts(string input)
+    {
+        var lines = ReadLines(input);
+        var numbers = GetNumbersFromLines(lines);
+
+        var distinctNumbers = numbers.Distinct();
+
+        var numbersAndCounts = new Dictionary<int, int>();
+
+        foreach (var number in distinctNumbers)
+        {
+            var count = numbers.Count(n => n == number);
+            numbersAndCounts[number] = count;
+        }
+
+        return numbersAndCounts;
+    }
+
+    private static int MultiplyNumbers(IEnumerable<int> ourNumbers) =>
+        ourNumbers.Aggregate(1, (total, next) => total * next);
 }
