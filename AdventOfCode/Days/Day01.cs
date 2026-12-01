@@ -6,56 +6,36 @@ public sealed class Day01() : TextDay(SolvePart1, SolvePart2)
     // https://adventofcode.com/2026/day/1
     public static string SolvePart1(string input)
     {
-        var numbersAndCounts = GetNumbersAndCounts(input);
+        var lines = ReadLines(input);
+        var numbers = GetNumbersFromLines(lines);
+        var numbersAndCounts = GetNumbersAndCounts(numbers);
         var ourNumbers = numbersAndCounts.OrderByDescending(kvp => kvp.Value).Take(3).Select(kvp => kvp.Key);
-        var answer = MultiplyNumbers(ourNumbers);
-        return answer.ToString();
+        return MultiplyNumbers(ourNumbers).ToString();
     }
 
     public static string SolvePart2(string input)
     {
-        var numbersAndCounts = GetNumbersAndCounts(input);
+        var lines = ReadLines(input);
+        var numbers = GetNumbersFromLines(lines);
+        var numbersAndCounts = GetNumbersAndCounts(numbers);
         var ourNumbers = numbersAndCounts.OrderBy(kvp => kvp.Value).Take(3).Select(kvp => kvp.Key);
-        var answer = MultiplyNumbers(ourNumbers);
-        return answer.ToString();
+        return MultiplyNumbers(ourNumbers).ToString();
     }
 
     private static string[] ReadLines(string input) =>
         input.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
 
-    private static List<int> GetNumbersFromLines(string[] lines)
-    {
-        var numbers = new List<int>();
-        foreach (var line in lines)
-        {
-            if (!int.TryParse(line, out var number))
-            {
-                continue;
-            }
+    private static List<int> GetNumbersFromLines(string[] lines) =>
+    [
+        ..
+        from line in lines
+        let number = int.Parse(line)
+        orderby number
+        select number
+    ];
 
-            numbers.Add(number);
-        }
-
-        return [.. numbers.Order()];
-    }
-
-    private static Dictionary<int, int> GetNumbersAndCounts(string input)
-    {
-        var lines = ReadLines(input);
-        var numbers = GetNumbersFromLines(lines);
-
-        var distinctNumbers = numbers.Distinct();
-
-        var numbersAndCounts = new Dictionary<int, int>();
-
-        foreach (var number in distinctNumbers)
-        {
-            var count = numbers.Count(n => n == number);
-            numbersAndCounts[number] = count;
-        }
-
-        return numbersAndCounts;
-    }
+    private static Dictionary<int, int> GetNumbersAndCounts(List<int> numbers) =>
+        numbers.CountBy(n => n).ToDictionary();
 
     private static int MultiplyNumbers(IEnumerable<int> ourNumbers) =>
         ourNumbers.Aggregate(1, (total, next) => total * next);
