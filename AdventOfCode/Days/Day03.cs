@@ -16,12 +16,12 @@ public sealed class Day03() : TextDay(SolvePart1, SolvePart2)
     public static string SolvePart1(string input)
     {
         input = """
-            #.###
-            .##.#
-            ##.##
-            .#.#.
-            .##.#
-            """;
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """;
 
         var map = ReadLines(input);
 
@@ -61,10 +61,8 @@ public sealed class Day03() : TextDay(SolvePart1, SolvePart2)
                     topRight = topRight with { X = topRightCol };
                     if (!IsCoordinateTree(map, topRight))
                     {
-                        continue;
                     }
-                }
-                while (topRightCol == -1 && next < width);
+                } while (topRightCol == -1 && next < width);
 
                 if (topRightCol == -1)
                 {
